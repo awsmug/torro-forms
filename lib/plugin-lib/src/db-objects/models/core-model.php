@@ -226,7 +226,19 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\DB_Objects\Models\Core_Model' ) ) :
 			 */
 			if ( is_int( $value ) ) {
 				if ( $value !== (int) $this->$primary_property ) {
-					$this->original = $this->manager->fetch( $value );
+					$original = $this->manager->fetch( $value );
+
+					/*
+					 * Resetting to 0 (as Model::delete() does) has nothing to fetch.
+					 * Fall back to an empty default object instead of leaving null
+					 * behind, so later property reads return empty values rather
+					 * than warning about reading a property on null.
+					 */
+					if ( $original ) {
+						$this->original = $original;
+					} else {
+						$this->set_default_object();
+					}
 				}
 			}
 

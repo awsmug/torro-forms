@@ -248,8 +248,15 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\Meta' ) ) :
 		 * @return bool True on successful delete, false on failure.
 		 */
 		public function delete_all( $meta_type, $object_id ) {
+			/*
+			 * Core meta types (post, term, user, comment) are not backed by a
+			 * table of this plugin, so there is nothing to do here: WordPress
+			 * deletes that metadata together with the object itself. Reporting
+			 * failure made Model::delete() return an error for every core-object
+			 * backed model even though the deletion had fully succeeded.
+			 */
 			if ( ! $this->is_prefixed_type( $meta_type ) ) {
-				return false;
+				return true;
 			}
 
 			$prefixed_meta_type = $this->db()->get_prefix() . $meta_type;

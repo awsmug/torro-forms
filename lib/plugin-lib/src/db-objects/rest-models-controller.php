@@ -705,6 +705,12 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\DB_Objects\REST_Models_Controller' ) ) :
 			$data = array();
 
 			foreach ( $fields as $property ) {
+				// get_fields_for_response() can report fields that are not schema
+				// properties (such as '_links'), which are handled separately below.
+				if ( ! isset( $schema['properties'][ $property ] ) ) {
+					continue;
+				}
+
 				$params = $schema['properties'][ $property ];
 				if ( isset( $params['format'] ) && 'date-time' === $params['format'] ) {
 					$data[ $property ] = $this->prepare_date_for_response( $model->$property );

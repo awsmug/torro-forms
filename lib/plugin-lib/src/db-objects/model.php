@@ -339,22 +339,28 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\DB_Objects\Model' ) ) :
 		 * @return true|WP_Error True on success, or an error object on failure.
 		 */
 		public function delete() {
-			if ( ! $this->primary_property_value() ) {
+			// Keep the ID around: it is still needed to clean up the metadata
+			// below, but is reset once the model no longer exists.
+			$model_id = $this->primary_property_value();
+
+			if ( ! $model_id ) {
 				return new WP_Error( 'db_delete_error_missing_id', $this->manager->get_message( 'db_delete_error_missing_id' ) );
 			}
 
-			$result = $this->manager->delete( $this->primary_property_value() );
+			$result = $this->manager->delete( $model_id );
 			if ( ! $result ) {
 				return new WP_Error( 'db_delete_error', $this->manager->get_message( 'db_delete_error' ) );
 			}
 
+			$meta_deleted = true;
+			if ( method_exists( $this->manager, 'delete_all_meta' ) ) {
+				$meta_deleted = $this->manager->delete_all_meta( $model_id );
+			}
+
 			$this->primary_property_value( 0 );
 
-			if ( method_exists( $this->manager, 'delete_all_meta' ) ) {
-				$result = $this->manager->delete_all_meta( $this->primary_property_value() );
-				if ( ! $result ) {
-					return new WP_Error( 'meta_delete_all_error', $this->manager->get_message( 'meta_delete_all_error' ) );
-				}
+			if ( ! $meta_deleted ) {
+				return new WP_Error( 'meta_delete_all_error', $this->manager->get_message( 'meta_delete_all_error' ) );
 			}
 
 			return true;
