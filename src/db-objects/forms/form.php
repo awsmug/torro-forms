@@ -149,6 +149,28 @@ class Form extends Core_Model {
 					$changed                           = true;
 				}
 				break;
+			/*
+			 * 'title' and 'status' must be handled here rather than falling through
+			 * to Core_Model::__set(). That parent resolves them via the 'post_'
+			 * prefix and records the prefixed name in $pending_properties, but
+			 * get_property_values() and Form_Manager::map_args() both work in
+			 * unprefixed model property names -- so the prefixed entry was silently
+			 * dropped when mapping and updates never applied.
+			 */
+			case 'title':
+				$found = true;
+				if ( $this->original->post_title !== $value ) {
+					$this->original->post_title = $value;
+					$changed                    = true;
+				}
+				break;
+			case 'status':
+				$found = true;
+				if ( $this->original->post_status !== $value ) {
+					$this->original->post_status = $value;
+					$changed                     = true;
+				}
+				break;
 		}
 
 		if ( $found ) {

@@ -88,7 +88,7 @@ class Form_Query extends Core_Query {
 	 * @return array Mapped arguments.
 	 */
 	protected function map_args( $args ) {
-		if ( is_array( $args['orderby'] ) && ! empty( $args['orderby'] ) ) {
+		if ( ! empty( $args['orderby'] ) && is_array( $args['orderby'] ) ) {
 			$args['order']   = array_values( $args['orderby'] )[0];
 			$args['orderby'] = array_keys( $args['orderby'] )[0];
 		}

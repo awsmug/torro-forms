@@ -216,13 +216,21 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\DB_Objects\Models\Core_Model' ) ) :
 		protected function primary_property_value( $value = null ) {
 			$primary_property = $this->manager->get_primary_property();
 
+			/*
+			 * Read through the model's own __get() rather than off $this->original
+			 * directly: subclasses map their primary property onto a differently
+			 * named field of the wrapped core object (a form's 'id' lives on
+			 * WP_Post::$ID, and property names are case sensitive). Reading the
+			 * raw object returned an empty value, which made sync_upstream()
+			 * treat every update as an insert and silently duplicate the model.
+			 */
 			if ( is_int( $value ) ) {
-				if ( $value !== (int) $this->original->$primary_property ) {
+				if ( $value !== (int) $this->$primary_property ) {
 					$this->original = $this->manager->fetch( $value );
 				}
 			}
 
-			return $this->original->$primary_property;
+			return $this->$primary_property;
 		}
 
 		/**
