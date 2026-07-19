@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<ruleset name="Torro Forms">
+	<description>Coding standards and PHP compatibility checks for Torro Forms.</description>
+
+	<!-- What to scan. -->
+	<file>src</file>
+	<file>torro-forms.php</file>
+
+	<!-- Never scan third-party / built code. -->
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/tools/*</exclude-pattern>
+	<exclude-pattern>*/assets/dist/*</exclude-pattern>
+	<exclude-pattern>*/templates/*</exclude-pattern>
+
+	<!-- Show progress and sniff codes, colourised. -->
+	<arg value="ps"/>
+	<arg name="colors"/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+
+	<!--
+		PHP compatibility: flag anything that is not compatible across the
+		target range. Move the lower bound up as we modernise (goal: 7.4-).
+	-->
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!--
+		WordPress security + best-practice rules. Start focused on the sniffs
+		that matter most for a 5-year-old plugin (escaping, sanitising, nonces,
+		SQL) so the baseline is actionable rather than overwhelming.
+	-->
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB.PreparedSQL"/>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders"/>
+	<rule ref="WordPress.WP.I18n"/>
+
+	<!-- Text domain used by the plugin. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="torro-forms"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Minimum supported WP version for deprecation checks. -->
+	<config name="minimum_wp_version" value="5.8"/>
+</ruleset>

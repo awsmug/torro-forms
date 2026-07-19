@@ -1,0 +1,30 @@
+name: Code Quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  phpcs:
+    name: Coding standards & security (PHPCS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: cs2pr
+
+      - name: Install dev tooling
+        working-directory: tools
+        run: composer install --no-interaction --no-progress
+
+      - name: Run PHPCS (WordPress security + PHP compatibility)
+        run: tools/vendor/bin/phpcs --standard=phpcs.xml.dist --report-full --report-checkstyle=./phpcs-report.xml
+
+      - name: Annotate PR with findings
+        if: ${{ always() }}
+        run: cs2pr ./phpcs-report.xml

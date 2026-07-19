@@ -1,3 +1,14 @@
-.composer.json
-.package-lock.json
 .DS_Store
+
+# Isolated dev tooling — must never ship in the deployed plugin.
+/tools/vendor/
+/tools/composer.lock
+
+# Local test environment (wp-env) + npm dev artifacts.
+/.wp-env.override.json
+
+# PHPCS / analysis output.
+/phpcs-report.txt
+/.phpcs.cache
+/phpcs-baseline.txt
+/phpcs-source.txt

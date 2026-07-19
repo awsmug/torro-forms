@@ -1,8 +1,19 @@
 {
+  "name": "torro-forms",
+  "private": true,
   "engines": {
     "node": ">= 6.9.4"
   },
   "dependencies": {
     "c3": "0.4.11"
+  },
+  "scripts": {
+    "env:start": "npx @wordpress/env@latest start",
+    "env:stop": "npx @wordpress/env@latest stop",
+    "env:destroy": "npx @wordpress/env@latest destroy",
+    "env:cli": "npx @wordpress/env@latest run cli wp",
+    "lint:php": "tools/vendor/bin/phpcs --standard=phpcs.xml.dist",
+    "lint:php:fix": "tools/vendor/bin/phpcbf --standard=phpcs.xml.dist",
+    "lint:compat": "tools/vendor/bin/phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- src torro-forms.php"
   }
 }
