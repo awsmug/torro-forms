@@ -341,12 +341,20 @@ class Form_Manager extends Core_Manager {
 					$mapped_args['post_name'] = $value;
 					break;
 				case 'timestamp':
-					$mapped_args['post_date']     = '0000-00-00 00:00:00';
-					$mapped_args['post_date_gmt'] = date( 'Y-m-d H:i:s', $value );
+					// An unset timestamp reads back as the MySQL zero date, which converts
+					// to a negative value. Passing that on would produce '-0001-11-30' and
+					// make wp_insert_post() fail with 'invalid_date', so leave the date out
+					// entirely and let WordPress fill in the current time.
+					if ( 0 < $value ) {
+						$mapped_args['post_date']     = '0000-00-00 00:00:00';
+						$mapped_args['post_date_gmt'] = gmdate( 'Y-m-d H:i:s', $value );
+					}
 					break;
 				case 'timestamp_modified':
-					$mapped_args['post_modified']     = '0000-00-00 00:00:00';
-					$mapped_args['post_modified_gmt'] = date( 'Y-m-d H:i:s', $value );
+					if ( 0 < $value ) {
+						$mapped_args['post_modified']     = '0000-00-00 00:00:00';
+						$mapped_args['post_modified_gmt'] = gmdate( 'Y-m-d H:i:s', $value );
+					}
 					break;
 				case 'title':
 				case 'author':
