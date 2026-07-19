@@ -8,8 +8,8 @@
 
 namespace awsmug\Torro_Forms;
 
-use Leaves_And_Love\Plugin_Lib\Assets as Assets_Base;
-use Leaves_And_Love\Plugin_Lib\Traits\Hook_Service_Trait;
+use awsmug\Plugin_Lib\Assets as Assets_Base;
+use awsmug\Plugin_Lib\Traits\Hook_Service_Trait;
 
 /**
  * Class for managing assets.

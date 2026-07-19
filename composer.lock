@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6b099d28f012f55481aeb7a1cc9c7fb7",
+    "content-hash": "758996c7e18196ebd1bdf432b136d213",
     "packages": [
         {
             "name": "api-api/core",
@@ -328,60 +328,6 @@
             "time": "2021-09-13T08:21:20+00:00"
         },
         {
-            "name": "felixarntz/plugin-lib",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/felixarntz/plugin-lib.git",
-                "reference": "f91095f4d1e1618450407d35164be5307d7d1b93"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/felixarntz/plugin-lib/zipball/f91095f4d1e1618450407d35164be5307d7d1b93",
-                "reference": "f91095f4d1e1618450407d35164be5307d7d1b93",
-                "shasum": ""
-            },
-            "require": {
-                "composer/installers": "^2.0.1",
-                "php": ">=5.5.0"
-            },
-            "require-dev": {
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.4.4",
-                "phpmd/phpmd": "*",
-                "phpunit/phpunit": ">4.8.20 <6.0",
-                "sebastian/phpcpd": "*",
-                "squizlabs/php_codesniffer": "3.*",
-                "wp-coding-standards/wpcs": "^1"
-            },
-            "default-branch": true,
-            "type": "wordpress-muplugin",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Felix Arntz",
-                    "email": "felix-arntz@leaves-and-love.net",
-                    "homepage": "https://leaves-and-love.net",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Reusable library for all kinds of WordPress plugins.",
-            "homepage": "https://leaves-and-love.net",
-            "keywords": [
-                "library",
-                "plugin",
-                "wordpress"
-            ],
-            "support": {
-                "email": "felix-arntz@leaves-and-love.net",
-                "issues": "https://github.com/felixarntz/plugin-lib/issues",
-                "source": "https://github.com/felixarntz/plugin-lib/tree/master"
-            },
-            "time": "2021-10-19T11:41:02+00:00"
-        },
-        {
             "name": "mk-j/php_xlsxwriter",
             "version": "0.38",
             "source": {
@@ -482,12 +428,11 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "felixarntz/plugin-lib": 20,
         "api-api/core": 10
     },
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": [],
-    "platform-dev": [],
-    "plugin-api-version": "2.1.0"
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }

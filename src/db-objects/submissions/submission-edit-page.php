@@ -8,8 +8,8 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Submissions;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Model_Edit_Page;
-use Leaves_And_Love\Plugin_Lib\Components\Admin_Pages;
+use awsmug\Plugin_Lib\DB_Objects\Model_Edit_Page;
+use awsmug\Plugin_Lib\Components\Admin_Pages;
 use awsmug\Torro_Forms\DB_Objects\Elements\Element_Types\Non_Input_Element_Type_Interface;
 
 /**

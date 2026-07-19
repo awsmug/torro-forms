@@ -10,7 +10,7 @@ namespace awsmug\Torro_Forms;
 
 use APIAPI\Core\APIAPI;
 use APIAPI\Core\Config;
-use Leaves_And_Love\Plugin_Lib\Traits\Hook_Service_Trait;
+use awsmug\Plugin_Lib\Traits\Hook_Service_Trait;
 
 /**
  * Class for setting up the configuration for the plugin's API-API instance.

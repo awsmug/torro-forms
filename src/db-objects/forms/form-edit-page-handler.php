@@ -9,8 +9,8 @@
 namespace awsmug\Torro_Forms\DB_Objects\Forms;
 
 use awsmug\Torro_Forms\Assets;
-use Leaves_And_Love\Plugin_Lib\Fields\Field_Manager;
-use Leaves_And_Love\Plugin_Lib\Fixes;
+use awsmug\Plugin_Lib\Fields\Field_Manager;
+use awsmug\Plugin_Lib\Fixes;
 use WP_Post;
 use WP_Error;
 

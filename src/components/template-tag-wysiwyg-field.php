@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Components;
 
-use Leaves_And_Love\Plugin_Lib\Fields\WYSIWYG;
+use awsmug\Plugin_Lib\Fields\WYSIWYG;
 
 /**
  * Class for a template tag WYSIWYG field.

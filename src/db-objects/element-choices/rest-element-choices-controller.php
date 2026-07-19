@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Element_Choices;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\REST_Models_Controller;
+use awsmug\Plugin_Lib\DB_Objects\REST_Models_Controller;
 
 /**
  * Class to access element choices via the REST API.
@@ -22,7 +22,7 @@ class REST_Element_Choices_Controller extends REST_Models_Controller {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param Leaves_And_Love\Plugin_Lib\DB_Objects\Manager $manager The manager instance.
+	 * @param awsmug\Plugin_Lib\DB_Objects\Manager $manager The manager instance.
 	 */
 	public function __construct( $manager ) {
 		parent::__construct( $manager );

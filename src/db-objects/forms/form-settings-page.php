@@ -8,10 +8,10 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Forms;
 
-use Leaves_And_Love\Plugin_Lib\Components\Tabbed_Settings_Page;
-use Leaves_And_Love\Plugin_Lib\Fields\Field_Manager;
-use Leaves_And_Love\Plugin_Lib\Fields\Field;
-use Leaves_And_Love\Plugin_Lib\Components\Admin_Pages;
+use awsmug\Plugin_Lib\Components\Tabbed_Settings_Page;
+use awsmug\Plugin_Lib\Fields\Field_Manager;
+use awsmug\Plugin_Lib\Fields\Field;
+use awsmug\Plugin_Lib\Components\Admin_Pages;
 
 /**
  * Class representing the form settings page in the admin.

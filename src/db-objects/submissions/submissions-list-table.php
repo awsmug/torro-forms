@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Submissions;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Models_List_Table;
+use awsmug\Plugin_Lib\DB_Objects\Models_List_Table;
 
 /**
  * Class for managing the submissions list table.

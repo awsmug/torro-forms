@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Manager;
+use awsmug\Plugin_Lib\DB_Objects\Manager;
 
 /**
  * Trait for managers that support child managers.

@@ -8,8 +8,8 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Form_Categories;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Models\Core_Model;
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Traits\Sitewide_Model_Trait;
+use awsmug\Plugin_Lib\DB_Objects\Models\Core_Model;
+use awsmug\Plugin_Lib\DB_Objects\Traits\Sitewide_Model_Trait;
 use WP_Term;
 use stdClass;
 
@@ -36,7 +36,7 @@ class Form_Category extends Core_Model {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param Leaves_And_Love\Plugin_Lib\DB_Objects\Manager $manager The manager instance for the model.
+	 * @param awsmug\Plugin_Lib\DB_Objects\Manager $manager The manager instance for the model.
 	 * @param WP_Post|null                                  $db_obj  Optional. The database object or
 	 *                                                               null for a new instance.
 	 */

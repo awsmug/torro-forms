@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Components;
 
-use Leaves_And_Love\Plugin_Lib\Components\Extension as Extension_Base;
+use awsmug\Plugin_Lib\Components\Extension as Extension_Base;
 
 /**
  * Class for an extension

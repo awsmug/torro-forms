@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Form_Categories;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Queries\Core_Query;
+use awsmug\Plugin_Lib\DB_Objects\Queries\Core_Query;
 use WP_Term_Query;
 
 /**

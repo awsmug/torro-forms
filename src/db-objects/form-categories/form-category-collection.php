@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Form_Categories;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Collections\Core_Collection;
+use awsmug\Plugin_Lib\DB_Objects\Collections\Core_Collection;
 
 /**
  * Class representing a collection of form categories.

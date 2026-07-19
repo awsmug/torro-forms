@@ -8,8 +8,8 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Elements\Element_Types;
 
-use Leaves_And_Love\Plugin_Lib\Fields\Field_Manager;
-use Leaves_And_Love\Plugin_Lib\Fields\Text;
+use awsmug\Plugin_Lib\Fields\Field_Manager;
+use awsmug\Plugin_Lib\Fields\Text;
 
 /**
  * Class for a choices field. Should only be used internally.

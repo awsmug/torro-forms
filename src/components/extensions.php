@@ -8,8 +8,8 @@
 
 namespace awsmug\Torro_Forms\Components;
 
-use Leaves_And_Love\Plugin_Lib\Components\Extensions as Extensions_Base;
-use Leaves_And_Love\Plugin_Lib\Translations\Translations_Extensions;
+use awsmug\Plugin_Lib\Components\Extensions as Extensions_Base;
+use awsmug\Plugin_Lib\Translations\Translations_Extensions;
 
 /**
  * Class for Extensions API

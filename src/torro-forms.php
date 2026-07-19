@@ -29,19 +29,19 @@ defined( 'ABSPATH' ) || exit;
  * @method awsmug\Torro_Forms\DB_Objects\Taxonomy_Manager                           taxonomies()
  * @method awsmug\Torro_Forms\Components\Form_Upload_Manager                        form_uploads()
  * @method awsmug\Torro_Forms\Components\Template_Tag_Handler_Manager               template_tag_handlers()
- * @method Leaves_And_Love\Plugin_Lib\Components\Admin_Pages                        admin_pages()
+ * @method awsmug\Plugin_Lib\Components\Admin_Pages                        admin_pages()
  * @method awsmug\Torro_Forms\Components\Extensions                                 extensions()
  * @method awsmug\Torro_Forms\Modules\Module_Manager                                modules()
- * @method Leaves_And_Love\Plugin_Lib\Options                                       options()
- * @method Leaves_And_Love\Plugin_Lib\Cache                                         cache()
+ * @method awsmug\Plugin_Lib\Options                                       options()
+ * @method awsmug\Plugin_Lib\Cache                                         cache()
  * @method awsmug\Torro_Forms\DB                                                    db()
- * @method Leaves_And_Love\Plugin_Lib\Meta                                          meta()
+ * @method awsmug\Plugin_Lib\Meta                                          meta()
  * @method awsmug\Torro_Forms\Assets                                                assets()
- * @method Leaves_And_Love\Plugin_Lib\Template                                      template()
- * @method Leaves_And_Love\Plugin_Lib\AJAX                                          ajax()
+ * @method awsmug\Plugin_Lib\Template                                      template()
+ * @method awsmug\Plugin_Lib\AJAX                                          ajax()
  * @method awsmug\Torro_Forms\Error_Handler                                         error_handler()
  */
-class Torro_Forms extends Leaves_And_Love_Plugin {
+class Torro_Forms extends Awsmug_Plugin {
 
 	/**
 	 * The forms manager instance.
@@ -143,7 +143,7 @@ class Torro_Forms extends Leaves_And_Love_Plugin {
 	 * The Admin Pages instance.
 	 *
 	 * @since 1.0.0
-	 * @var Leaves_And_Love\Plugin_Lib\Components\Admin_Pages
+	 * @var awsmug\Plugin_Lib\Components\Admin_Pages
 	 */
 	protected $admin_pages;
 
@@ -167,7 +167,7 @@ class Torro_Forms extends Leaves_And_Love_Plugin {
 	 * The Option API instance.
 	 *
 	 * @since 1.0.0
-	 * @var Leaves_And_Love\Plugin_Lib\Options
+	 * @var awsmug\Plugin_Lib\Options
 	 */
 	protected $options;
 
@@ -175,7 +175,7 @@ class Torro_Forms extends Leaves_And_Love_Plugin {
 	 * The cache instance.
 	 *
 	 * @since 1.0.0
-	 * @var Leaves_And_Love\Plugin_Lib\Cache
+	 * @var awsmug\Plugin_Lib\Cache
 	 */
 	protected $cache;
 
@@ -191,7 +191,7 @@ class Torro_Forms extends Leaves_And_Love_Plugin {
 	 * The Metadata API instance.
 	 *
 	 * @since 1.0.0
-	 * @var Leaves_And_Love\Plugin_Lib\Meta
+	 * @var awsmug\Plugin_Lib\Meta
 	 */
 	protected $meta;
 
@@ -207,7 +207,7 @@ class Torro_Forms extends Leaves_And_Love_Plugin {
 	 * The Template instance.
 	 *
 	 * @since 1.0.0
-	 * @var Leaves_And_Love\Plugin_Lib\Template
+	 * @var awsmug\Plugin_Lib\Template
 	 */
 	protected $template;
 
@@ -215,7 +215,7 @@ class Torro_Forms extends Leaves_And_Love_Plugin {
 	 * The AJAX handler instance.
 	 *
 	 * @since 1.0.0
-	 * @var Leaves_And_Love\Plugin_Lib\AJAX
+	 * @var awsmug\Plugin_Lib\AJAX
 	 */
 	protected $ajax;
 
@@ -485,7 +485,7 @@ class Torro_Forms extends Leaves_And_Love_Plugin {
 	 * @since 1.0.0
 	 */
 	protected function instantiate_core_services() {
-		call_user_func( array( 'Leaves_And_Love\Plugin_Lib\Fields\Field_Manager', 'set_translations' ), $this->instantiate_plugin_class( 'Translations\Translations_Field_Manager' ) );
+		call_user_func( array( 'awsmug\Plugin_Lib\Fields\Field_Manager', 'set_translations' ), $this->instantiate_plugin_class( 'Translations\Translations_Field_Manager' ) );
 
 		$this->error_handler = $this->instantiate_plugin_service( 'Error_Handler', $this->prefix, $this->instantiate_plugin_class( 'Translations\Translations_Error_Handler' ) );
 

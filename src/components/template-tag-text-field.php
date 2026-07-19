@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Components;
 
-use Leaves_And_Love\Plugin_Lib\Fields\Text;
+use awsmug\Plugin_Lib\Fields\Text;
 
 /**
  * Class for a template tag text field.

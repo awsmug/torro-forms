@@ -334,63 +334,6 @@
             "install-path": "./installers"
         },
         {
-            "name": "felixarntz/plugin-lib",
-            "version": "dev-master",
-            "version_normalized": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/felixarntz/plugin-lib.git",
-                "reference": "f91095f4d1e1618450407d35164be5307d7d1b93"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/felixarntz/plugin-lib/zipball/f91095f4d1e1618450407d35164be5307d7d1b93",
-                "reference": "f91095f4d1e1618450407d35164be5307d7d1b93",
-                "shasum": ""
-            },
-            "require": {
-                "composer/installers": "^2.0.1",
-                "php": ">=5.5.0"
-            },
-            "require-dev": {
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.4.4",
-                "phpmd/phpmd": "*",
-                "phpunit/phpunit": ">4.8.20 <6.0",
-                "sebastian/phpcpd": "*",
-                "squizlabs/php_codesniffer": "3.*",
-                "wp-coding-standards/wpcs": "^1"
-            },
-            "time": "2021-10-19T11:41:02+00:00",
-            "default-branch": true,
-            "type": "wordpress-muplugin",
-            "installation-source": "dist",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Felix Arntz",
-                    "email": "felix-arntz@leaves-and-love.net",
-                    "homepage": "https://leaves-and-love.net",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Reusable library for all kinds of WordPress plugins.",
-            "homepage": "https://leaves-and-love.net",
-            "keywords": [
-                "library",
-                "plugin",
-                "wordpress"
-            ],
-            "support": {
-                "email": "felix-arntz@leaves-and-love.net",
-                "issues": "https://github.com/felixarntz/plugin-lib/issues",
-                "source": "https://github.com/felixarntz/plugin-lib/tree/master"
-            },
-            "install-path": "../felixarntz/plugin-lib"
-        },
-        {
             "name": "mk-j/php_xlsxwriter",
             "version": "0.38",
             "version_normalized": "0.38.0.0",

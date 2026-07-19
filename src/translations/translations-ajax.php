@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Translations;
 
-use Leaves_And_Love\Plugin_Lib\Translations\Translations_AJAX as Translations_AJAX_Base;
+use awsmug\Plugin_Lib\Translations\Translations_AJAX as Translations_AJAX_Base;
 
 /**
  * Translations for the AJAX class.

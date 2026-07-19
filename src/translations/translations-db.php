@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Translations;
 
-use Leaves_And_Love\Plugin_Lib\Translations\Translations_DB as Translations_DB_Base;
+use awsmug\Plugin_Lib\Translations\Translations_DB as Translations_DB_Base;
 
 /**
  * Translations for the DB class.

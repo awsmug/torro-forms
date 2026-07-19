@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Translations;
 
-use Leaves_And_Love\Plugin_Lib\Translations\Translations_Error_Handler as Translations_Error_Handler_Base;
+use awsmug\Plugin_Lib\Translations\Translations_Error_Handler as Translations_Error_Handler_Base;
 
 /**
  * Translations for the Error_Handler class.

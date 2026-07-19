@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Submission_Values;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\REST_Models_Controller;
+use awsmug\Plugin_Lib\DB_Objects\REST_Models_Controller;
 
 /**
  * Class to access submission values via the REST API.

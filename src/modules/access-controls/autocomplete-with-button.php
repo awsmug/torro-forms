@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Modules\Access_Controls;
 
-use Leaves_And_Love\Plugin_Lib\Fields\Autocomplete;
+use awsmug\Plugin_Lib\Fields\Autocomplete;
 
 /**
  * Class for an autocomplete with a button to use with custom JS logic following it.

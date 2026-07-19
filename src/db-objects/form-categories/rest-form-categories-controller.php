@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Form_Categories;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\REST_Models_Controller;
+use awsmug\Plugin_Lib\DB_Objects\REST_Models_Controller;
 
 /**
  * Class to access form categories via the REST API.

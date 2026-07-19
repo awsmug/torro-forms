@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms;
 
-use Leaves_And_Love\Plugin_Lib\Error_Handler as Error_Handler_Base;
+use awsmug\Plugin_Lib\Error_Handler as Error_Handler_Base;
 
 /**
  * Class for error handling

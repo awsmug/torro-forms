@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Forms;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\CLI_Models_Command;
+use awsmug\Plugin_Lib\DB_Objects\CLI_Models_Command;
 
 /**
  * Class to access forms via WP-CLI.

@@ -10,7 +10,7 @@ namespace awsmug\Torro_Forms\Modules\Access_Controls;
 
 use awsmug\Torro_Forms\DB_Objects\Forms\Form;
 use awsmug\Torro_Forms\DB_Objects\Submissions\Submission;
-use Leaves_And_Love\Plugin_Lib\Fixes;
+use awsmug\Plugin_Lib\Fixes;
 use WP_Error;
 
 /**

@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Forms;
 
-use Leaves_And_Love\Plugin_Lib\Fixes;
+use awsmug\Plugin_Lib\Fixes;
 use WP_Post;
 use WP_Error;
 

@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Components;
 
-use Leaves_And_Love\Plugin_Lib\Service;
+use awsmug\Plugin_Lib\Service;
 
 /**
  * Class for upgrading from legacy versions.

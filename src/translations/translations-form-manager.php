@@ -8,7 +8,7 @@
 
 namespace awsmug\Torro_Forms\Translations;
 
-use Leaves_And_Love\Plugin_Lib\Translations\Translations_Manager;
+use awsmug\Plugin_Lib\Translations\Translations_Manager;
 
 /**
  * Translations for the form manager class.

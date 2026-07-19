@@ -8,8 +8,8 @@
 
 namespace awsmug\Torro_Forms\DB_Objects\Elements;
 
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Model;
-use Leaves_And_Love\Plugin_Lib\DB_Objects\Traits\Sitewide_Model_Trait;
+use awsmug\Plugin_Lib\DB_Objects\Model;
+use awsmug\Plugin_Lib\DB_Objects\Traits\Sitewide_Model_Trait;
 use awsmug\Torro_Forms\DB_Objects\Containers\Container;
 use awsmug\Torro_Forms\DB_Objects\Element_Choices\Element_Choice_Collection;
 use awsmug\Torro_Forms\DB_Objects\Element_Settings\Element_Setting_Collection;

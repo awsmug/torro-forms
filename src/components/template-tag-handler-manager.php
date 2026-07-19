@@ -8,8 +8,8 @@
 
 namespace awsmug\Torro_Forms\Components;
 
-use Leaves_And_Love\Plugin_Lib\Service;
-use Leaves_And_Love\Plugin_Lib\Fields\Field_Manager;
+use awsmug\Plugin_Lib\Service;
+use awsmug\Plugin_Lib\Fields\Field_Manager;
 
 /**
  * Class for managing template tag handlers.

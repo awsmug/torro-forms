@@ -13,15 +13,15 @@ class ComposerStaticInit1d0a8f2a7575141002313d8f7e52589f
     );
 
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'Psr\\Log\\' => 8,
         ),
-        'C' => 
+        'C' =>
         array (
             'Composer\\Installers\\' => 20,
         ),
-        'A' => 
+        'A' =>
         array (
             'APIAPI\\Transporter_WordPress\\' => 29,
             'APIAPI\\Storage_WordPress_Option\\' => 32,
@@ -30,23 +30,23 @@ class ComposerStaticInit1d0a8f2a7575141002313d8f7e52589f
     );
 
     public static $prefixDirsPsr4 = array (
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
-        'Composer\\Installers\\' => 
+        'Composer\\Installers\\' =>
         array (
             0 => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers',
         ),
-        'APIAPI\\Transporter_WordPress\\' => 
+        'APIAPI\\Transporter_WordPress\\' =>
         array (
             0 => __DIR__ . '/..' . '/api-api/transporter-wordpress/src/Transporter_WordPress',
         ),
-        'APIAPI\\Storage_WordPress_Option\\' => 
+        'APIAPI\\Storage_WordPress_Option\\' =>
         array (
             0 => __DIR__ . '/..' . '/api-api/storage-wordpress-option/src/Storage_WordPress_Option',
         ),
-        'APIAPI\\Core\\' => 
+        'APIAPI\\Core\\' =>
         array (
             0 => __DIR__ . '/..' . '/api-api/core/src/Core',
         ),

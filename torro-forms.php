@@ -46,27 +46,17 @@ function torro() {
 			$basedir_relative = 'torro-forms/';
 		}
 
-		if ( ! class_exists( 'Leaves_And_Love_Plugin_Loader' ) ) {
-			$locations = array(
-				plugin_dir_path( $main_file ) . $basedir_relative . 'vendor/felixarntz/plugin-lib/plugin-loader.php',
-				$mu_plugin_dir . '/plugin-lib/plugin-loader.php',
-				dirname( ABSPATH ) . '/vendor/felixarntz/plugin-lib/plugin-loader.php',
-				dirname( dirname( ABSPATH ) ) . '/vendor/felixarntz/plugin-lib/plugin-loader.php',
-			);
-			foreach ( $locations as $location ) {
-				if ( file_exists( $location ) ) {
-					require_once $location;
-					break;
-				}
-			}
+		if ( ! class_exists( 'Awsmug_Plugin_Loader' ) ) {
+			// Plugin Lib is bundled with (and maintained as part of) Torro Forms.
+			require_once plugin_dir_path( $main_file ) . $basedir_relative . 'lib/plugin-lib/plugin-loader.php';
 		}
 
 		require_once plugin_dir_path( $main_file ) . $basedir_relative . 'src/torro-forms.php';
 
-		Leaves_And_Love_Plugin_Loader::load( 'Torro_Forms', $main_file, $basedir_relative );
+		Awsmug_Plugin_Loader::load( 'Torro_Forms', $main_file, $basedir_relative );
 	}
 
-	$torro = Leaves_And_Love_Plugin_Loader::get( 'Torro_Forms' );
+	$torro = Awsmug_Plugin_Loader::get( 'Torro_Forms' );
 	if ( is_wp_error( $torro ) ) {
 		return null;
 	}

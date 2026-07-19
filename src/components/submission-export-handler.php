@@ -10,7 +10,7 @@ namespace awsmug\Torro_Forms\Components;
 
 use awsmug\Torro_Forms\DB_Objects\Forms\Form;
 use awsmug\Torro_Forms\DB_Objects\Submissions\Submission_Manager;
-use Leaves_And_Love\Plugin_Lib\Service;
+use awsmug\Plugin_Lib\Service;
 
 /**
  * Class for handling submission export.
