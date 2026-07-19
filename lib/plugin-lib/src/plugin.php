@@ -89,6 +89,14 @@ if ( ! class_exists( 'Awsmug_Plugin' ) ) :
 		protected $messages = array();
 
 		/**
+		 * Whether the messages have been loaded yet.
+		 *
+		 * @since 1.0.0
+		 * @var bool
+		 */
+		protected $messages_loaded = false;
+
+		/**
 		 * Error object if the class cannot be initialized.
 		 *
 		 * @since 1.0.0
@@ -114,7 +122,15 @@ if ( ! class_exists( 'Awsmug_Plugin' ) ) :
 
 			$this->load_base_properties();
 			$this->load_textdomain();
-			$this->load_messages();
+
+			/*
+			 * Messages are deliberately NOT loaded here. This constructor runs while
+			 * the plugin file is being included, long before 'init', and translating
+			 * the strings that early triggers WordPress' just-in-time textdomain
+			 * notice (WP 6.7+) on every single request. Every message is only ever
+			 * read on an error path, so they are loaded on first access instead --
+			 * see get_message().
+			 */
 
 			$this->error = $this->check();
 		}
@@ -127,7 +143,28 @@ if ( ! class_exists( 'Awsmug_Plugin' ) ) :
 		 * @codeCoverageIgnore
 		 */
 		public function __clone() {
-			_doing_it_wrong( __FUNCTION__, $this->messages['cheatin_huh'], '1.0.0' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			_doing_it_wrong( __FUNCTION__, $this->get_message( 'cheatin_huh' ), '1.0.0' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+
+		/**
+		 * Returns a message, loading the messages on first access.
+		 *
+		 * Loading is deferred so that the plugin does not translate strings while it
+		 * is still being included, which is far too early for WordPress' textdomain
+		 * handling.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param string $key Identifier of the message.
+		 * @return string The message, or an empty string if it does not exist.
+		 */
+		protected function get_message( $key ) {
+			if ( ! $this->messages_loaded ) {
+				$this->messages_loaded = true;
+				$this->load_messages();
+			}
+
+			return isset( $this->messages[ $key ] ) ? $this->messages[ $key ] : '';
 		}
 
 		/**
@@ -138,7 +175,7 @@ if ( ! class_exists( 'Awsmug_Plugin' ) ) :
 		 * @codeCoverageIgnore
 		 */
 		public function __wakeup() {
-			_doing_it_wrong( __FUNCTION__, $this->messages['cheatin_huh'], '1.0.0' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			_doing_it_wrong( __FUNCTION__, $this->get_message( 'cheatin_huh' ), '1.0.0' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		/**
@@ -278,11 +315,11 @@ if ( ! class_exists( 'Awsmug_Plugin' ) ) :
 		 */
 		protected function check() {
 			if ( version_compare( phpversion(), $this->minimum_php, '<' ) ) {
-				return new WP_Error( $this->prefix . 'outdated_php', sprintf( $this->messages['outdated_php'], $this->minimum_php ) );
+				return new WP_Error( $this->prefix . 'outdated_php', sprintf( $this->get_message( 'outdated_php' ), $this->minimum_php ) );
 			}
 
 			if ( version_compare( get_bloginfo( 'version' ), $this->minimum_wp, '<' ) ) {
-				return new WP_Error( $this->prefix . 'outdated_wordpress', sprintf( $this->messages['outdated_wp'], $this->minimum_wp ) );
+				return new WP_Error( $this->prefix . 'outdated_wordpress', sprintf( $this->get_message( 'outdated_wp' ), $this->minimum_wp ) );
 			}
 
 			return null;

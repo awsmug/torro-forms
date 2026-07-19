@@ -24,9 +24,32 @@ class Module extends Module_Base {
 	 * @since 1.0.0
 	 */
 	protected function bootstrap() {
-		$this->slug        = 'form_settings';
-		$this->title       = __( 'Form Settings', 'torro-forms' );
-		$this->description = __( 'Form settings control the general behavior of forms.', 'torro-forms' );
+		$this->slug = 'form_settings';
+	}
+
+	/**
+	 * Gets the module title.
+	 *
+	 * Translated on access rather than in bootstrap(), which runs while the plugin
+	 * is still loading -- far too early for WordPress' textdomain handling.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module title.
+	 */
+	public function get_title() {
+		return __( 'Form Settings', 'torro-forms' );
+	}
+
+	/**
+	 * Gets the module description.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module description.
+	 */
+	public function get_description() {
+		return __( 'Form settings control the general behavior of forms.', 'torro-forms' );
 	}
 
 	/**

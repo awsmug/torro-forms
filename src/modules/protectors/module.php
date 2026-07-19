@@ -24,14 +24,37 @@ class Module extends Module_Base implements Submodule_Registry_Interface {
 	use Submodule_Registry_Trait;
 
 	/**
+	 * Gets the module title.
+	 *
+	 * Translated on access rather than in bootstrap(), which runs while the plugin
+	 * is still loading -- far too early for WordPress' textdomain handling.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module title.
+	 */
+	public function get_title() {
+		return __( 'Protectors', 'torro-forms' );
+	}
+
+	/**
+	 * Gets the module description.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module description.
+	 */
+	public function get_description() {
+		return __( 'Protectors increase security by preventing your form from spam.', 'torro-forms' );
+	}
+
+	/**
 	 * Bootstraps the module by setting properties.
 	 *
 	 * @since 1.0.0
 	 */
 	protected function bootstrap() {
 		$this->slug        = 'protectors';
-		$this->title       = __( 'Protectors', 'torro-forms' );
-		$this->description = __( 'Protectors increase security by preventing your form from spam.', 'torro-forms' );
 
 		$this->submodule_base_class = Protector::class;
 		$this->default_submodules   = array(

@@ -30,11 +30,39 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\Translations\Translations' ) ) :
 		protected $translations = array();
 
 		/**
+		 * Whether the translation strings have been initialized yet.
+		 *
+		 * @since 1.0.0
+		 * @var bool
+		 */
+		protected $initialized = false;
+
+		/**
 		 * Constructor.
 		 *
 		 * @since 1.0.0
 		 */
 		public function __construct() {
+			/*
+			 * init() is deliberately not called here. Translations objects are
+			 * instantiated while the plugin is still being loaded, which is long
+			 * before 'init'. Running the translation calls that early triggers
+			 * WordPress' just-in-time textdomain notice (WP 6.7+) on every request.
+			 * The strings are built on first access instead.
+			 */
+		}
+
+		/**
+		 * Initializes the translation strings on first access.
+		 *
+		 * @since 1.0.0
+		 */
+		protected function ensure_initialized() {
+			if ( $this->initialized ) {
+				return;
+			}
+
+			$this->initialized = true;
 			$this->init();
 		}
 
@@ -49,6 +77,8 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\Translations\Translations' ) ) :
 		 *                      invalid identifier.
 		 */
 		public function get( $identifier, $noop = false ) {
+			$this->ensure_initialized();
+
 			if ( ! isset( $this->translations[ $identifier ] ) ) {
 				if ( $noop ) {
 					return array(
@@ -75,6 +105,8 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\Translations\Translations' ) ) :
 		 * @return array Array of all translation identifiers and their strings.
 		 */
 		public function get_all() {
+			$this->ensure_initialized();
+
 			return $this->translations;
 		}
 

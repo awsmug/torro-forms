@@ -58,8 +58,31 @@ class Submission_Export_XLS extends Submission_Export {
 	 */
 	protected function bootstrap() {
 		$this->slug          = 'xls';
-		$this->title         = _x( 'XLS', 'file extension', 'torro-forms' );
-		$this->description   = __( 'Exports submissions in XLS format, to be used by table processing software such as Excel.', 'torro-forms' );
 		$this->export_format = 'xls';
+	}
+
+	/**
+	 * Gets the submission export title.
+	 *
+	 * Translated on access rather than in bootstrap(), which runs while the
+	 * plugin is still loading -- far too early for WordPress' textdomains.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Submission export title.
+	 */
+	public function get_title() {
+		return _x( 'XLS', 'file extension', 'torro-forms' );
+	}
+
+	/**
+	 * Gets the submission export description.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Submission export description.
+	 */
+	public function get_description() {
+		return __( 'Exports submissions in XLS format, to be used by table processing software such as Excel.', 'torro-forms' );
 	}
 }

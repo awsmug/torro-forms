@@ -24,14 +24,37 @@ class Module extends Module_Base implements Submodule_Registry_Interface {
 	use Submodule_Registry_Trait;
 
 	/**
+	 * Gets the module title.
+	 *
+	 * Translated on access rather than in bootstrap(), which runs while the plugin
+	 * is still loading -- far too early for WordPress' textdomain handling.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module title.
+	 */
+	public function get_title() {
+		return __( 'Access Controls', 'torro-forms' );
+	}
+
+	/**
+	 * Gets the module description.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module description.
+	 */
+	public function get_description() {
+		return __( 'Access controls allow to limit who has permissions to view and submit a form.', 'torro-forms' );
+	}
+
+	/**
 	 * Bootstraps the module by setting properties.
 	 *
 	 * @since 1.0.0
 	 */
 	protected function bootstrap() {
 		$this->slug        = 'access_controls';
-		$this->title       = __( 'Access Controls', 'torro-forms' );
-		$this->description = __( 'Access controls allow to limit who has permissions to view and submit a form.', 'torro-forms' );
 
 		$this->submodule_base_class = Access_Control::class;
 		$this->default_submodules   = array(

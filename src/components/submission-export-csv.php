@@ -62,8 +62,31 @@ class Submission_Export_CSV extends Submission_Export {
 	 */
 	protected function bootstrap() {
 		$this->slug          = 'csv';
-		$this->title         = _x( 'CSV', 'file extension', 'torro-forms' );
-		$this->description   = __( 'Exports submissions in CSV format, raw data to be used for importing into other software.', 'torro-forms' );
 		$this->export_format = 'csv';
+	}
+
+	/**
+	 * Gets the submission export title.
+	 *
+	 * Translated on access rather than in bootstrap(), which runs while the
+	 * plugin is still loading -- far too early for WordPress' textdomains.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Submission export title.
+	 */
+	public function get_title() {
+		return _x( 'CSV', 'file extension', 'torro-forms' );
+	}
+
+	/**
+	 * Gets the submission export description.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Submission export description.
+	 */
+	public function get_description() {
+		return __( 'Exports submissions in CSV format, raw data to be used for importing into other software.', 'torro-forms' );
 	}
 }

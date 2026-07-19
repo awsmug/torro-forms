@@ -28,14 +28,37 @@ class Module extends Module_Base implements Submodule_Registry_Interface {
 	}
 
 	/**
+	 * Gets the module title.
+	 *
+	 * Translated on access rather than in bootstrap(), which runs while the plugin
+	 * is still loading -- far too early for WordPress' textdomain handling.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module title.
+	 */
+	public function get_title() {
+		return __( 'Evaluators', 'torro-forms' );
+	}
+
+	/**
+	 * Gets the module description.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Module description.
+	 */
+	public function get_description() {
+		return __( 'Evaluators allow evaluating form submissions, for example to generate charts and analytics.', 'torro-forms' );
+	}
+
+	/**
 	 * Bootstraps the module by setting properties.
 	 *
 	 * @since 1.0.0
 	 */
 	protected function bootstrap() {
 		$this->slug        = 'evaluators';
-		$this->title       = __( 'Evaluators', 'torro-forms' );
-		$this->description = __( 'Evaluators allow evaluating form submissions, for example to generate charts and analytics.', 'torro-forms' );
 
 		$this->submodule_base_class = Evaluator::class;
 		$this->default_submodules   = array(
