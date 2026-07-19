@@ -28,6 +28,17 @@ if ( ! class_exists( 'awsmug\Plugin_Lib\DB_Objects\CLI_Models_Command' ) ) :
 		protected $manager;
 
 		/**
+		 * The model fetcher instance.
+		 *
+		 * Declared explicitly because creating it dynamically is deprecated
+		 * as of PHP 8.2.
+		 *
+		 * @since 1.0.0
+		 * @var CLI_Model_Fetcher
+		 */
+		protected $fetcher;
+
+		/**
 		 * Object type plural.
 		 *
 		 * @since 1.0.0
